@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bem-Vinda a Manaus, Carina!</title>
+    <style>
+        /* ======================================= */
+        /* CSS Geral e Responsivo */
+        /* ======================================= */
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;600&display=swap');
+
+        :root {
+            --cor-principal: #ff4757; /* Vermelho/Rosa alegre */
+            --cor-secundaria: #ffa502; /* Laranja vibrante */
+            --cor-fundo: #0a3d62; /* Azul escuro de Manaus */
+            --cor-texto-claro: #ffffff;
+            --cor-texto-escuro: #333333;
+            --borda-story: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); /* Cores de Instagram Story */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto-claro);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-width: 90%;
+            z-index: 10;
+            color: var(--cor-texto-escuro);
+            animation: fadeIn 2s ease-out;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: var(--cor-principal);
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            color: var(--cor-secundaria);
+            margin-bottom: 30px;
+        }
+        
+        /* Estilo para o nome */
+        .nome-irma {
+            font-family: 'Pacifico', cursive;
+            color: var(--cor-fundo);
+            font-size: 1.5em;
+            margin-top: 5px;
+        }
+
+        /* Contador */
+        #contador-dias {
+            font-size: 6em;
+            font-weight: 600;
+            color: var(--cor-principal);
+            margin: 20px 0;
+            text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        #unidade-tempo {
+            font-size: 1.2em;
+            font-weight: 300;
+            color: var(--cor-texto-escuro);
+            margin-top: -30px;
+            margin-bottom: 40px;
+        }
+
+        /* Frase de Saudades */
+        #frase-saudade {
+            font-style: italic;
+            font-size: 1.3em;
+            margin: 30px 0 20px;
+            padding: 15px;
+            background: var(--cor-principal);
+            color: var(--cor-texto-claro);
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Espaço da Foto em Formato Story (16:9 Vertical) */
+        .story-container {
+            margin: 20px 0;
+            padding: 4px; /* Espaço para simular a borda do Story */
+            border-radius: 10px;
+            background: var(--borda-story);
+            display: inline-block;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .story-foto {
+            /* Proporção 16:9 vertical (1920 / 1080 ≈ 1.77) */
+            width: 150px; 
+            height: 266px; /* 150 * (1920/1080) ≈ 266.6px */
+            border-radius: 8px; /* Borda interna levemente menor */
+            object-fit: cover;
+            border: 3px solid #fff; /* Borda branca interna */
+            /* VAMOS INSERIR A FOTO AQUI */
+            background-image: url('./img/carina.jfif'); /* **ATUALIZE ESTE CAMINHO** */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8em;
+            color: #ccc;
+            text-align: center;
+            font-weight: 300;
+        }
+        
+        /* Mensagem final */
+        .mensagem-final {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: var(--cor-fundo);
+        }
+
+        /* Responsividade */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            h2 {
+                font-size: 1.2em;
+            }
+
+            .story-foto {
+                /* Diminui para telas menores */
+                width: 100px; 
+                height: 177px; 
+            }
+
+            #contador-dias {
+                font-size: 4em;
+            }
+
+            #frase-saudade {
+                font-size: 1em;
+            }
+        }
+
+        /* ======================================= */
+        /* Fogos de Artifício (Firework Animation) */
+        /* ======================================= */
+        .fogos {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 5;
+        }
+
+        .fogo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 10px;
+            height: 10px;
+            background-color: transparent;
+            border-radius: 50%;
+            opacity: 0;
+            animation: explosao 2s ease-out infinite;
+        }
+
+        /* Criação de Múltiplos Fogos (Para a animação aparecer em diferentes locais) */
+        .fogo:nth-child(1) { top: 70%; left: 15%; animation-delay: 0s; background-color: #ff007f; }
+        .fogo:nth-child(2) { top: 80%; left: 80%; animation-delay: 0.5s; background-color: #00ffaa; }
+        .fogo:nth-child(3) { top: 60%; left: 50%; animation-delay: 1s; background-color: #ff9900; }
+        .fogo:nth-child(4) { top: 90%; left: 30%; animation-delay: 1.5s; background-color: #6600ff; }
+        .fogo:nth-child(5) { top: 65%; left: 70%; animation-delay: 2s; background-color: #ffcc00; }
+
+        @keyframes explosao {
+            0% { transform: scale(0); opacity: 1; }
+            10% { transform: scale(1.5); opacity: 1; }
+            20% { transform: scale(0.8); opacity: 0.8; }
+            50% { transform: scale(30); opacity: 0; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="fogos">
+        <div class="fogo"></div>
+        <div class="fogo"></div>
+        <div class="fogo"></div>
+        <div class="fogo"></div>
+        <div class="fogo"></div>
+    </div>
+
+    <div class="container">
+        <h1>BEM-VINDA, CARINA!</h1>
+        <h2 class="nome-irma">Prepare-se para o calor de Manaus e o nosso abraço!</h2>
+        
+        <div class="story-container">
+            <div class="story-foto">
+                <p>CABEÇUDA</p> 
+            </div>
+        </div>
+        
+        <p>Você está voltando de São Paulo e mal podemos esperar!</p>
+
+        <p>Faltam apenas:</p>
+        <div id="contador-dias">14</div>
+        <div id="unidade-tempo">dias</div>
+
+        <div id="frase-saudade"></div>
+
+        <p class="mensagem-final">O coração já está em festa! Te amamos, Mana!</p>
+    </div>
+
+    <audio id="musicaFundo" loop autoplay muted>
+        <source src="musica_alegre.mp3" type="audio/mp3"> 
+        Seu navegador não suporta o elemento de áudio.
+    </audio>
+
+    <script>
+        // =======================================
+        // JavaScript para o Contador e Frases
+        // =======================================
+
+        // 1. Definição da data de chegada (14 dias a partir de hoje)
+        const dataChegada = new Date();
+        // Aumenta 14 dias (1000ms * 60s * 60min * 24h * 14 dias)
+        dataChegada.setTime(dataChegada.getTime() + (1000 * 60 * 60 * 24 * 14));
+
+        const elementoContador = document.getElementById('contador-dias');
+        const elementoUnidade = document.getElementById('unidade-tempo');
+        const elementoFrase = document.getElementById('frase-saudade');
+
+        function atualizarContador() {
+            const agora = new Date().getTime();
+            const distancia = dataChegada.getTime() - agora;
+
+            // Cálculos de tempo
+            const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+            const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+            if (distancia < 0) {
+                // Chegada aconteceu
+                clearInterval(intervalo);
+                elementoContador.innerHTML = "CARINA CHEGOU!";
+                elementoUnidade.innerHTML = "Bem-Vinda de Volta!";
+                elementoFrase.innerHTML = "O nosso abraço estava guardado só para você!";
+            } else if (dias > 0) {
+                // Faltam dias
+                elementoContador.innerHTML = dias;
+                elementoUnidade.innerHTML = dias === 1 ? "dia" : "dias";
+            } else {
+                // Faltam menos de 24h
+                // Usamos padStart(2, '0') para garantir que horas/min/seg tenham 2 dígitos (ex: 05:03:01)
+                elementoContador.innerHTML = `${horas.toString().padStart(2, '0')}:${minutos.toString().padStart(2, '0')}:${segundos.toString().padStart(2, '0')}`;
+                elementoUnidade.innerHTML = "horas, minutos e segundos!";
+            }
+        }
+
+        // 2. Frases de Saudades
+        const frasesSaudade = [
+            "A saudade que sinto de você, Carina, só faz crescer o desejo de te ver!",
+            "Manaus não é a mesma sem você! Carina, volta logo!",
+            "Contando os segundos para te dar aquele abraço apertado de Manaus, minha irmã!",
+            "O coração já está em festa! Te amamos demais, Carina!",
+            "Você é a saudade que eu gosto de ter. Só assim sinto você bem perto de mim.",
+            "Já separei o açaí e o tacacá. Falta só você, Carina!",
+            "Mal podemos esperar para ouvir todas as histórias de São Paulo!",
+            "A vida fica muito sem graça sem você por perto. Falta pouquinho, Carina!",
+        ];
+
+        function exibirFraseAleatoria() {
+            const indiceAleatorio = Math.floor(Math.random() * frasesSaudade.length);
+            elementoFrase.innerHTML = frasesSaudade[indiceAleatorio];
+        }
+
+        // 3. Função para Iniciar o Site
+        let intervalo;
+        function iniciarSite() {
+            // Atualiza o contador imediatamente e depois a cada segundo
+            atualizarContador();
+            intervalo = setInterval(atualizarContador, 1000);
+
+            // Exibe uma frase aleatória
+            exibirFraseAleatoria();
+
+            // Tenta reproduzir a música automaticamente
+            const musica = document.getElementById('musicaFundo');
+            musica.play().catch(error => {
+                // Se o autoplay for bloqueado (o que é comum), adiciona um listener para o primeiro clique
+                document.body.addEventListener('click', () => {
+                    musica.muted = false; // Tira o mudo
+                    musica.play();
+                }, { once: true }); // Executa apenas uma vez
+            });
+        }
+
+        // Inicia tudo
+        window.onload = iniciarSite;
+    </script>
+</body>
+</html>
